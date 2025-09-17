@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Full Reading Practice</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background-color: #ffffff;
+line-height: 1.4;
+font-size: 16px;
+}
+
+.header {
+background-color: #ffffff;
+padding: 12px 20px;
+border-bottom: 1px solid #e0e0e0;
+display: flex;
+justify-content: space-between;
+align-items: center;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 100;
+height: 60px;
+}
+
+.test-info {
+display: flex; 
+align-items: center;
+gap: 30px;
+font-size: 14px;
+color: #333;
+}
+
+.timer-container {
+display: flex;
+position: relative;
+cursor: default;
+color: #333;
+font-size: 16px;
+font-weight: 500;
+align-items: center;
+}
+
+.timer-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+margin-left: 15px;
+}
+
+.timer-controls button {
+background: #f0f0f0;
+border: 1px solid #ccc;
+border-radius: 50%;
+padding: 0;
+cursor: pointer;
+width: 32px;
+height: 32px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: background-color 0.2s;
+}
+
+.timer-controls button:hover {
+background: #e0e0e0;
+}
+
+.timer-controls button svg {
+width: 20px;
+height: 20px;
+fill: #333;
+}
+
+.telegram-link {
+color: #FFD700;
+text-decoration: none;
+font-weight: 700;
+font-size: 16px;
+display: flex;
+align-items: center;
+gap: 8px;
+padding: 6px 12px;
+border: 2px solid #FFD700;
+border-radius: 9999px;
+background-color: #222;
+line-height: 1;
+position: absolute;
+top: 20px;
+right: 20px;
+z-index: 9999;
+}
+
+.telegram-link:hover {
+background-color: #333;
+color: #ffea00;
+border-color: #ffea00;
+}
+
+.telegram-link::before {
+content: '';
+display: inline-block;
+width: 20px;
+height: 20px;
+background-color: currentColor;
+-webkit-mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23l7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3L3.64 12c-.88-.25-.89-1.37.2-1.64l16.56-6.4c.75-.29 1.4.22 1.2.94l-2.67 12.61c-.22.95-1.13 1.18-1.78.73l-4.5-3.32l-2.23 2.15c-.47.44-1.29.21-1.48-.37z"/></svg>');
+mask-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23l7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3L3.64 12c-.88-.25-.89-1.37.2-1.64l16.56-6.4c.75-.29 1.4.22 1.2.94l-2.67 12.61c-.22.95-1.13 1.18-1.78.73l-4.5-3.32l-2.23 2.15c-.47.44-1.29.21-1.48-.37z"/></svg>');
+background-size: contain;
+background-repeat: no-repeat;
+}
+
+.main-container {
+margin-top: 60px;
+display: flex;
+flex-direction: column;
+background: #ffffff;
+height: calc(100vh - 60px);
+position: relative;
+}
+
+/* Page watermark */
+body::after {
+content: "@Farruxusanov29";
+position: fixed;
+left: 50%;
+top: 50%;
+transform: translate(-50%, -50%) rotate(-20deg);
+font-size: 72px;
+font-weight: 800;
+letter-spacing: 2px;
+color: #000000;
+opacity: 0.04;
+pointer-events: none;
+z-index: 0;
+white-space: nowrap;
+}
+
+.panels-container {
+display: flex;
+flex: 1;
+overflow: hidden;
+}
+
+.passage-panel {
+flex: 1;
+padding: 20px 20px 100px;
+overflow-y: auto;
+min-width: 200px;
+}
+
+.questions-panel {
+flex: 1;
+padding: 20px 20px 100px;
+overflow-y: auto;
+min-width: 200px;
+border-left: 1px solid #e0e0e0;
+}
+
+.resizer {
+width: 10px;
+cursor: col-resize;
+background-color: #f0f0f0;
+background-image: url('data:image/svg+xml;charset=UTF-8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="30" viewBox="0 0 10 30"><path d="M4 11h2v2H4zM4 15h2v2H4zM4 19h2v2H4z" fill="%23888"/></svg>');
+background-repeat: no-repeat;
+background-position: center;
+flex-shrink: 0;
+flex-grow: 0;
+}
+
+.part-header {
+background-color: #f1f2ec;
+padding: 15px 20px;
+border: 1px solid #e0e0e0;
+text-align: left;
+margin: 10px 20px;
+border-radius: 5px;
+}
+
+.part-header p {
+margin: 0;
+}
+
+.part-header p:first-child {
+margin-bottom: 5px;
+}
+
+.reading-passage h4 {
+font-size: 20px;
+font-weight: bold;
+margin-bottom: 15px;
+text-align: center;
+}
+
+.reading-passage p {
+margin-bottom: 1.2em;
+}
+
+.text-center {
+text-align: center;
+}
+
+.question {
+margin-bottom: 40px;
+}
+
+.question-prompt {
+margin-bottom: 20px;
+}
+
+.question ul {
+list-style: none;
+padding-left: 0;
+}
+
+.question ul li {
+margin-bottom: 5px;
+}
+
+.question ul li label {
+display: block;
+margin-top: 8px;
+cursor: pointer;
+}
+
+.tf-question {
+margin-bottom: 25px;
+padding: 10px 0px;
+border-radius: 4px;
+transition: border-color 0.3s, background-color 0.3s;
+}
+
+.tf-question-line {
+display: flex;
+align-items: flex-start;
+margin-bottom: 15px;
+padding: 5px 0px;
+border-radius: 4px;
+}
+
+.tf-question-number {
+border: 2px solid #ccc;
+padding: 2px 8px;
+margin-right: 10px;
+border-radius: 3px;
+font-weight: bold;
+transition: border-color 0.3s;
+display: inline-block;
+}
+
+.tf-question.active-question .tf-question-number {
+border-color: #4a90e2;
+}
+
+.tf-question-text {
+padding-top: 3px;
+}
+
+.tf-options {
+padding-left: 5px;
+}
+
+.tf-option {
+display: block;
+cursor: pointer;
+display: flex;
+align-items: center;
+padding: 10px 12px;
+transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+background-color: #fff;
+}
+
+.tf-option:hover {
+background-color: #f1f7ff;
+border-color: #c6dcfb;
+}
+
+.tf-option:has(input[type="radio"]:checked) {
+background-color: #cfe3f9;
+border-color: #7db3f5;
+}
+
+.tf-option.correct {
+background-color: #d4edda !important;
+border-color: #28a745 !important;
+border-width: 1px;
+}
+
+.tf-option.incorrect {
+background-color: #f8d7da !important;
+border-color: #dc3545 !important;
+border-width: 1px;
+}
+
+body.results-mode .tf-option:has(input[type="radio"]:checked) {
+box-shadow: none;
+}
+
+.tf-option input[type="radio"] {
+margin-right: 10px;
+transform: scale(1.2);
+}
+
+.tf-question.correct .tf-question-line {
+background-color: #e9f7ef;
+}
+
+.tf-question.incorrect .tf-question-line {
+background-color: #f8d7da;
+}
+
+.answer-input {
+border: 1px solid #bfbfbf;
+border-radius: 4px;
+background-color: #fff;
+padding: 2px 8px;
+font-size: 16px;
+text-align: left;
+font-weight: 700;
+margin-right: 6px;
+margin-left: 6px;
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+height: 28px;
+min-width: 150px;
+}
+
+.answer-input.active-input,
+.answer-input:focus {
+border-color: #3581d8;
+border-width: 2px;
+outline: none;
+}
+
+.answer-input::placeholder {
+color: #666;
+font-weight: 700;
+text-align: center;
+}
+
+.answer-input.correct {
+border-color: #28a745;
+background-color: #e9f7ef;
+}
+
+.answer-input.incorrect {
+border-color: #dc3545;
+background-color: #f8d7da;
+color: #721c24;
+}
+
+.matching-question {
+margin-bottom: 15px;
+}
+
+.matching-question select {
+padding: 5px;
+border-radius: 4px;
+border: 1px solid #ccc;
+margin-left: 10px;
+}
+
+.mcq-question {
+margin-bottom: 20px;
+}
+
+.mcq-question label {
+display: block;
+margin-bottom: 8px;
+cursor: pointer;
+}
+
+.mcq-question input[type="radio"] {
+margin-right: 10px;
+transform: scale(1.2);
+}
+
+.completion-question p {
+margin-bottom: 10px;
+}
+
+.hidden {
+display: none !important;
+}
+
+/* Navigation Arrows */
+.nav-arrows {
+position: fixed;
+bottom: 100px;
+right: 20px;
+display: flex;
+gap: 6px;
+z-index: 101;
+}
+
+.nav-arrow {
+width: 48px;
+height: 48px;
+border: none;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+font-weight: 700;
+color: #fff;
+transition: transform 0.1s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+outline: none;
+}
+
+.nav-arrow.prev { background-color: #4b5563; }
+.nav-arrow.next { background-color: #000000; }
+
+.nav-arrow:hover { transform: translateY(-1px); }
+.nav-arrow:active { transform: translateY(0); }
+.nav-arrow:focus-visible { box-shadow: 0 0 0 3px rgba(59,130,246,0.4); }
+
+.nav-arrow:disabled {
+opacity: 0.5;
+cursor: not-allowed;
+}
+
+/* Bottom Navigation */
+.nav-row {
+position: fixed;
+bottom: 0;
+left: 0;
+right: 0;
+background: #ffffff;
+padding: 0;
+display: flex;
+align-items: center;
+height: 80px;
+z-index: 100;
+}
+
+.footer__questionWrapper___1tZ46 {
+display: flex;
+align-items: center;
+margin-right: 20px;
+}
+
+.footer__questionNo___3WNct {
+background: none;
+border: none;
+padding: 10px 15px;
+font-size: 16px;
+font-weight: 600;
+color: #333;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 5px;
+transition: background-color 0.2s;
+}
+
+.footer__questionNo___3WNct:hover {
+background-color: #f8f9fa;
+}
+
+.section-prefix {
+font-size: 16px;
+}
+
+.sectionNr {
+font-size: 16px;
+font-weight: bold;
+}
+
+.attemptedCount {
+font-size: 14px;
+color: #666;
+margin-left: 5px;
+font-weight: 400;
+}
+
+@media (max-width: 768px) {
+.attemptedCount {
+display: none;
+}
+}
+
+.footer__questionWrapper___1tZ46.selected .attemptedCount {
+display: none;
+}
+
+.footer__subquestionWrapper___9GgoP {
+display: none;
+gap: 2px;
+margin-left: 10px;
+}
+
+.footer__questionWrapper___1tZ46.selected .footer__subquestionWrapper___9GgoP {
+display: flex;
+}
+
+.subQuestion {
+width: 32px;
+height: 32px;
+border: 1px solid #ccc;
+background: white;
+color: #333;
+font-size: 14px;
+font-weight: 500;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.2s;
+border-radius: 2px;
+}
+
+.subQuestion.answered {
+background-color: #fafbbdf8;
+border-color: #ddd;
+}
+
+.subQuestion.correct {
+background-color: #28a745;
+color: white;
+border-color: #28a745;
+}
+
+.subQuestion.incorrect {
+background-color: #dc3545;
+color: white;
+border-color: #dc3545;
+}
+
+.subQuestion:hover {
+background-color: #f0f0f0;
+border-color: #999;
+}
+
+.subQuestion.active {
+background-color: #4a90e2;
+color: white;
+border-color: #4a90e2;
+}
+
+.subQuestion.completed {
+background-color: #28a745;
+color: white;
+border-color: #28a745;
+}
+
+.sr-only {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: -1px;
+overflow: hidden;
+clip: rect(0, 0, 0, 0);
+white-space: nowrap;
+border: 0;
+}
+
+.footer__deliverButton___3FM07 {
+margin-left: auto;
+margin-right: 20px;
+background-color: #f3f4f6;
+color: #111827;
+border: 1px solid #d1d5db;
+padding: 10px 16px;
+font-size: 15px;
+font-weight: 700;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+transition: transform 0.08s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+min-width: 160px;
+justify-content: center;
+}
+
+.footer__deliverButton___3FM07:hover {
+background-color: #ebedf0;
+border-color: #c7ccd4;
+}
+
+.footer__deliverButton___3FM07:active {
+transform: translateY(1px);
+}
+
+.footer__deliverButton___3FM07:focus-visible {
+box-shadow: 0 0 0 3px rgba(59,130,246,0.35);
+outline: none;
+}
+
+.footer__deliverButton___3FM07:disabled {
+background: #eef0f3;
+color: #9ca3af;
+cursor: not-allowed;
+border-color: #e5e7eb;
+box-shadow: none;
+}
+
+/* Results Modal */
+.modal-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(17, 24, 39, 0.6);
+backdrop-filter: blur(3px);
+z-index: 2000;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.modal-overlay.hidden {
+display: none;
+}
+
+.modal-content {
+background: #ffffff;
+padding: 24px;
+border-radius: 14px;
+width: 92%;
+max-width: 780px;
+max-height: 86vh;
+display: flex;
+flex-direction: column;
+position: relative;
+border: 1px solid #e5e7eb;
+box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.modal-close-btn {
+position: absolute;
+top: 10px;
+right: 15px;
+background: none;
+border: none;
+font-size: 28px;
+cursor: pointer;
+color: #666;
+}
+
+.modal-content h2 {
+text-align: center;
+margin-bottom: 18px;
+color: #111827;
+}
+
+.results-summary {
+display: flex;
+gap: 12px;
+justify-content: center;
+margin-bottom: 16px;
+text-align: center;
+border-bottom: 1px solid #eef2f7;
+padding-bottom: 12px;
+}
+
+.results-summary p {
+margin: 0;
+font-size: 14px;
+color: #374151;
+}
+
+.results-summary p span {
+display: inline-block;
+padding: 4px 10px;
+margin-left: 6px;
+border-radius: 999px;
+background: #f3f4f6;
+font-weight: 700;
+color: #111827;
+}
+
+.results-details-container {
+overflow-y: auto;
+padding-right: 10px;
+border-radius: 8px;
+}
+
+.result-row {
+display: grid;
+grid-template-columns: 56px 1fr 1fr;
+gap: 12px;
+padding: 10px 8px;
+border-bottom: 1px solid #eef2f7;
+font-size: 15px;
+align-items: center;
+}
+
+.result-row.correct {
+background-color: #f3faf5;
+}
+
+.result-row.incorrect {
+background-color: #fff5f5;
+}
+
+.result-row .q-num {
+font-weight: 700;
+color: #111827;
+background: #ffffff;
+border: 1px solid #d1d5db;
+border-radius: 8px;
+width: 42px;
+height: 30px;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+.result-row .user-ans {
+color: #374151;
+background: #f9fafb;
+border: 1px solid #e5e7eb;
+padding: 4px 8px;
+border-radius: 6px;
+}
+
+.result-row .correct-ans {
+color: #065f46;
+font-weight: 600;
+background: #ecfdf5;
+border: 1px solid #a7f3d0;
+padding: 4px 8px;
+border-radius: 6px;
+}
+
+.correct-answer-display {
+font-weight: bold;
+color: #28a745;
+margin-left: 10px;
+font-size: 14px;
+}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="timer-container">
+<span class="timer-display">60:00</span>
+<div class="timer-controls">
+<button id="timer-toggle-btn" title="Pause/Resume Timer">
+<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 5v14l11-7L8 5z"/></svg>
+</button>
+<button id="timer-reset-btn" title="Reset Timer">
+<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+</button>
+</div>
+</div>
+<a href="https://t.me/ielts9_reading_listening" target="_blank" class="telegram-link">
+
+For More IELTS Materials
+</a>
+</div>
+
+<div class="main-container" id="main-container">
+<div id="passage-header-container">
+<div id="part-header-1" class="part-header">
+<p><strong>Passage One</strong></p>
+<p>Read the text and answer questions 1-13.</p>
+</div>
+<div id="part-header-2" class="part-header hidden">
+<p><strong>Passage Two</strong></p>
+<p>Read the text and answer questions 14-26.</p>
+</div>
+<div id="part-header-3" class="part-header hidden">
+<p><strong>Passage Three</strong></p>
+<p>Read the text and answer questions 27-40.</p>
+</div>
+</div>
+
+<div class="panels-container">
+<div class="passage-panel" id="passage-panel">
+
+<!-- ====================== PASSAGE 1 ====================== -->
+<div id="passage-text-1" class="reading-passage">
+<h4 class="text-center">CLARENCE BIRDSEYE AND THE DEVELOPMENT OF FROZEN FOOD</h4>
+<p><strong>A</strong> Born in 1886 in New York, the American naturalist Clarence Birdseye had an instinctive curiosity, a love of food, and a strong entrepreneurial streak. At the age of ten, he was hunting, selling live animals and teaching himself taxidermy, the art of preserving and mounting the skins of animals. He studied science in college, but had to drop out because tuition was too expensive. Forced to support himself, he moved west, where he worked in Montana as an assistant naturalist, capturing small mammals to study the parasites that they often carried in their fur. Eventually, partly as a result of this research, the source of a prevalent disease was isolated.</p>
+
+<p><strong>B</strong> Within a few years, Birdseye moved to the arctic tundra of Labrador, in what is now northern Canada, where he worked for several years as a fur trader. He spent much of his time among the local trappers who worked year-round in the icy wilderness, and he rode long journeys with a nine-dog sled to purchase goods that were exported to a company in New York. It appeared that Birdseye relished the challenge that came with the cold climate and rugged landscape of Labrador.</p>
+
+<p><strong>C</strong> However, the food in Labrador left a great deal to be desired. The bleak climate meant that everything he ate during the winter was either from cans or frozen. When the frozen food was thawed, Birdseye found it to be tasteless. What's more, the texture of the food became mushy and unappealing. Other than fish, there were no fresh sources of food, so the naturalist took up ice fishing with some of the local Inuit people, carving holes in frozen lakes and casting a line for trout. With air temperatures so far below zero, a fish pulled out of the lake would freeze solid in a matter of seconds. But when he thawed out the frozen trout, Birdseye found it tasted far fresher than the usual food he was used to eating. Unwittingly, the young adventurer had made a powerful discovery. He would come to realize that dramatic difference in taste was all due to the speed of the freezing process, or what we call 'flash freezing', and that by recreating the science, he could make high quality frozen food.</p>
+
+<p><strong>D</strong> In the first decades of the 20th century, the frozen-food business was considered to be the very bottom of the barrel. Frozen food was terrible. In fact, it was even banned in New York State prisons for being beneath the culinary standard of convicts. A key problem was that the food was being frozen at relatively high temperatures, often just a few degrees below freezing. A slow freeze allowed ice to form larger crystals that broke the membranes surrounding and protecting each of the cells within the food. When the food was defrosted, the ice crystals melted and the juice would leak out. But flash freezing avoided this problem, plus scientific advances had made it possible to artificially produce temperatures that were much like Birdseye had experienced in Labrador. By the early 1920s, Birdseye had created a hash-freeze process, using cartons of fish, stacked and frozen at minus 40 degrees Celsius.</p>
+
+<p><strong>E</strong> Birdseye was also concerned about eliminating the little air pockets that in whole fish could harbor bacteria and lead to decomposition. So a key part of his original 1924 process called for removing the bones, which allowed the fish parts to be tightly packed into rectangular fiberboard boxes. Birdseye had to pioneer almost everything else in his process as well. This included inventing a glue for the packaging boxes, to withstand the changes in temperature, as well as a waterproof ink foil the labels. He found that just about anything he froze with his method—fruit, meat, vegetables—would be remarkably fresh after thawing.</p>
+
+<p><strong>F</strong> Frozen food was still more than a decade away from becoming common in the average diet across the United States. This required a critical mass of freezers—in supermarkets and home kitchens that wouldn't be available until the late 1940s. In Birdseye's experiments that were so promising in 1929, his company, General Seafood, was acquired by the Postum Cereal Company. His adventures in ice fishing had made him a multimillionaire.</p>
+
+<p><strong>G</strong> In our current age of locally sourced food production, frozen food has fallen out of favor with the public. But the advent of flash-frozen food had a positive impact on the American economy and the health of every day people. It extended distribution across the entire country so that fish caught in the North Atlantic could be eaten in distant cities like Denver or Dallas. And produce harvested in summer could be consumed months later. By the mid-20th century, frozen food was a worldwide phenomenon.</p>
+
+<p><strong>H</strong> In fact, while nutritionists today would prefer we eat fresh food grown locally, they acknowledge the value of frozen food. And scientists at the University of Chester in England came to the same conclusion after performing tests on the nutritional value of frozen produce. They found in many cases that frozen fruits and vegetables are more nutritious and healthier than the regular unfrozen variety sold in stores. This is because the minute a fruit or vegetable is harvested, it begins to decay. But, as most frozen fruits and vegetables are flash-frozen within hours of their harvest, at their peak of ripeness, this locks in many of the important nutrients. Meanwhile, the unfrozen produce can undergo change while being transported thousands of kilometers over several days.</p>
+
+<p><strong>I</strong> In one report, the vitamin C content in raspberries that were frozen for a year was compared to that of unfrozen raspberries stored in a refrigerator for three days. Their levels of vitamin C were nearly the same.</p>
+</div>
+
+<!-- ====================== PASSAGE 2 ====================== -->
+<div id="passage-text-2" class="reading-passage hidden">
+<h4 class="text-center">THE RISE OF TELECOMMUTING</h4>
+<p><strong>A</strong> The most complete definition of a 'telecommuter' is someone employed full time at a private, nonprofit or government organization who works at least half the time at home By one estimate, telecommuting rose 79 percent between 2005 and 2012 and by 2014 made up 26 percent of the workforce in the United States, or 3.2 million workers, according to the American Community Survey.</p>
+
+<p>However, the scope of telecommuting has at times been expanded to include the self-employed; those whose work has to be done outside an office, such as taxi drivers, plumbers and construction workers; companies where everyone works remotely, so there is no centralized office; and those who work at home one day or less a week If all of those workers are included, the number of Americans who work remotely can reach as high as 30 percent.</p>
+
+<p>Jenn ler Glass, a professor of sociology at the University of Texas in the United States, has studied teleworking for two decades, and says much of what managers and professionals call telecommuting occurs after a 40-hour week spent in the office. People check email, return calls and write reports from home, but in the evenings and weekends. This is not strictly telecommuting as the general population would understand it.</p>
+
+<p><strong>B</strong> There is a widespread perception that telecommuting is usually done by someone in their 20s or a mother with small children. In fact, according to numbers from the Census Bureau's annual American Community Survey, the typical telecommuter is a 49-year-old college graduate man or woman who belongs to a company with more than 100 employees The annual survey by the Society for Human Resource Management appears to show a greater increase in the number of companies planning to offer telecommuting than those offering any other new benefit. And it seems that winter conditions might push the trend even faster. Federal employees in Washington who worked from home recently during four official snow days saved the government an estimated $32 million, according to Kate I. Lislet, president of Global Workplace Analytics.</p>
+
+<p><strong>C</strong> Kipp Jarecke-Cheng fits the typical teleworker profile he is 44, and for the last year has been director of global public relations and communications for a design and technology consulting company based in Montreal in Canada At his sold job, he coir muted about 45 minutes to Manhattan from his home in New Jersey, but he chose to telecommute to be closer to his wife and children. Jarecke-Cheng found that it took some time to get used to working at home Like many teleworkers, he found that communicating with his colleagues and subordinates was more difficult, at least initially) "Probably one of the biggest transitions was that in a physical office, you can stroll by and ask questions." says Jarecke-Cheng Mere. Here I have to accumulate a list of questions. But it helped tremendously, he said, that after he was hired, his employer sent him to its national and international offices to see people face-to-face. "Tie not just a name on an email," he explains.</p>
+
+<p><strong>D</strong> David Haddad of New York City began working remotely as chief executive of a nonprofit start-up in 2011. His start-up is made up solely of telecommunications, with no centralized location. Haddad likes the flexibility, but there are downsides "It's difficult to keep tabs of what everyone is doing, as well as keep myself motivated to constantly report on my goals." he said.</p>
+
+<p>While technology can't replace the human connection, Haddad says it makes communicating easier. Video conferencing is used, as are communications apps which provide virtual places for people to drop in and 'visit'. "For some people, virtual connections are enough, while for others nothing takes the place of being able to chat with a colleague over an office cubicle divider</p>
+
+<p><strong>E</strong> Nicholas Bloom, a professor of economics at Stanford University in the US, teamed up with China's largest travel agency to test some ideas about telecommuting Over nine months, about 250 workers volunteered for the experiment, half were randomly chosen to work at home and half in the office. At the end of the experiment, employers found that the home-based employees worked more than office workers 9.5 percent longer and were 13 percent more productive. Also, by reducing office space, the company saved what would be US$2,000 pa employee. Also, annually Bloom reports that the home-based workers were judged to be happier, as quitting rates were cut in half. However, those working at home were also promoted at half the rate of their colleagues working in the office. It may be a case of "out of sight, out of mind" Professor Bloom said. "Or it might be that you're not drinking in the bar with your boss Or it could be you're not managing your employees as well if you're not around them</p>
+
+<p><strong>F</strong> Interestingly, at the end of the experiment, 50 percent of those who worked at home asked to come back to the office. They said they were lonely and didn't like being passed over for promotion. It does seem that most people like to have some combination of home and office work according to Lister. "that's the</p>
+</div>
+
+<!-- ====================== PASSAGE 3 ====================== -->
+<div id="passage-text-3" class="reading-passage hidden">
+<h4 class="text-center">AN ENTERPRISE EDUCATION PROGRAMME IN HONG KONG</h4>
+<p><strong>A</strong> The Teen Entrepreneurs Competition (TEC) is an enterprise education programme developed by the Business Studies Division at the Hong Kong Institute of Education (HKIEd), the major training body for school teachers in Hong Kong. It has three key objectives: to enable secondary school business students to integrate their conceptual learning with real business practices; to promote a collaborative approach to enterprise education; and to build up formal links between HKIEd, schools and entrepreneurs.</p>
+
+<p><strong>B</strong> Among the various enterprise programmes in Hong Kong, TEC is unique as it is principally organised by pre-service teachers on their B.Ed course. At the beginning of the academic year, these pre-service teachers form an executive committee, they are advised by tutors in the Business Studies Division and some of them are selected to act as TEC instructors. These instructors attend a series of training sessions that cover the concepts of entrepreneurship and practical skills for business start-ups. They are then sent to the schools to co-work with teachers and meet the competition teams.</p>
+
+<p><strong>C</strong> Over a three-month period, the teams are required to brainstorm an innovative business start-up that is suitable for the Chinese New Year. They then draft a business proposal, turn this into a real business by sourcing or creating their products, and set up a market stall at the HKIEd campus. The teams' business ideas and sales performance are assessed by an adjudicating panel that is made up of entrepreneurs, school principals, teachers, students and customers.</p>
+
+<p><strong>D</strong> TEC has run annually for three years and has received favourable responses from both the education and local communities. In a recent satisfaction survey, most participants ranked themselves in the satisfactory performance category and considered they had gained practical skills to run a small business. A typical response was: "I understand enterprise better and have developed a good team spirit." Moreover, positive views were expressed by some participants despite the fact that they had not had a good experience. For example, one participant reflected: "I initially received a lot of criticism and even thought about giving up. However, I eventually learned to work in a systematic way." The positive evaluation outcomes came not only from participants but from other stakeholders as well. The adjudicators commented that most of the business plans demonstrated an adequate understanding and application of entrepreneurship in the context of seasonal sales. In addition, the school teachers stated that TEC was a good platform in that it enabled their students to engage in business. They felt the zero drop-out rate strongly supported their views on the promising future of TEC.</p>
+
+<p><strong>E</strong> The positive post-activity evaluations were indications of the programme's success, but an assessment of how well TEC met its objectives will clarify how sustainable it is as an enterprise education programme. One objective was to provide participants with the opportunity to integrate indicated that the school students taking part in TEC were able to apply entrepreneurial knowledge gained in their studies to the authentic business situations created by the programme. In fact, participants not only succeeded in doing this, but also increased their overall understanding of business enterprise.</p>
+
+<p><strong>F</strong> However, the financial and manpower support required by this kind of practical experience is beyond the resources of many schools. In fact, most teachers have little choice but to adopt a limited range of teaching methods, mostly based around traditional ones. Moreover, the dominant examination-oriented culture leads teachers to concentrate on written tests rather than explore practical experiences. TEC, however, is able to empower participants to be active learning agents, and provides a feasible means of filling the gap in educational provision.</p>
+
+<p><strong>G</strong> The research studies also demonstrated that the objective of promoting a collaborative approach to enterprise education was met. From the very start of the programme a considerable emphasis was placed on collaboration and teamwork. The participants had to cope in a learning environment which was full of ever-changing challenges, and this meant they had to find ways to deal with events as they occurred. This involved participants taking responsibility for their assigned role within the team and working closely with other team members. Moreover, at certain points, participants had to collaborate with other TEC stakeholders such as entrepreneurs and members of the local community.</p>
+
+<p><strong>H</strong> The third aim was to develop a network between business and the business education field Local entrepreneurs acted as sponsors and had an important role in ensuring the programme was financially viable. The network broadly consisted of three tiers. The first tier was made up of key players, including the participants, the teachers, the instructors and the executive committee. There was close collaboration amongst these groups: members of the committee communicated regularly with instructors to disseminate information to participants, and the school teachers and instructors met often to provide suitable guidance to participants. The second tier was an organisational level that mainly consisted of the participating schools and the HK1Ed. The contribution of the teacher training institute was to provide logistical support for implementing the programme, including the committee. Finally, the third tier consisted of the collaboration between the schools and the committee, the local press and the customers themselves. The positive responses of all these stakeholders and their continuing support is a vote of confidence for the sustainability of TEC in Hong Kong.</p>
+</div>
+</div>
+
+<div class="resizer" id="resizer"></div>
+
+<div class="questions-panel" id="questions-panel">
+<!-- ====================== QUESTIONS 1-13 ====================== -->
+<div id="questions-1">
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 1-7</strong></p>
+<p>Complete the notes below.</p>
+<p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+<p>Write your answers in boxes 1-7 on your answer sheet.</p>
+</div>
+<p><strong>Clarence Birdseye and the Frozen Food Industry</strong></p>
+<p><strong>Early adventures</strong></p>
+<ul>
+<li>Birdseye grew up hunting and selling animals</li>
+<li>he left <input type="text" class="answer-input" name="q1" placeholder="Answer 1"> for financial reasons</li>
+<li>his work in Montana was a factor in finding the cause of a widespread <input type="text" class="answer-input" name="q2" placeholder="Answer 2"></li>
+<li>he moved to Labrador, where he bought furs for a New York company</li>
+<li>he enjoyed the <input type="text" class="answer-input" name="q3" placeholder="Answer 3"> of living in such a harsh environment</li>
+</ul>
+<p><strong>A better way to freeze food</strong></p>
+<ul>
+<li>Birdseye realised that the process of freezing and thawing food changed its taste and texture</li>
+<li>while fishing with the Inuit, he made a <input type="text" class="answer-input" name="q4" placeholder="Answer 4"> that could improve frozen food</li>
+<li>in the early 20th century, the quality of frozen food was so poor that even some <input type="text" class="answer-input" name="q5" placeholder="Answer 5"> couldn't serve it</li>
+<li>Birdseye found that when food was flash-frozen, the <input type="text" class="answer-input" name="q6" placeholder="Answer 6"> of the cells were kept intact</li>
+<li>taking out bones from whole fish minimised the air content of the packaging</li>
+<li>Birdseye also created a new kind of <input type="text" class="answer-input" name="q7" placeholder="Answer 7"> and glue for packaging</li>
+<li>because supermarkets and kitchens lacked freezers, frozen food was not part of the typical American diet before the late 1940s.</li>
+</ul>
+</div>
+
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 8-13</strong></p>
+<p>Do the following statements agree with the information given in the reading passage?</p>
+<p>In boxes 8-13 on your answer sheet, write</p>
+<p><strong>TRUE</strong> if the statement agrees with the information</p>
+<p><strong>FALSE</strong> if the statement contradicts the information</p>
+<p><strong>NOT GIVEN</strong> if there is no information on this</p>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">8</span>
+<span class="tf-question-text">The public today has a positive view of frozen foods.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q8" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q8" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q8" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">9</span>
+<span class="tf-question-text">Most North Atlantic fish are caught during the summer.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q9" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q9" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q9" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">10</span>
+<span class="tf-question-text">Nutritionists and university scientists disagree about whether frozen food is beneficial.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q10" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q10" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q10" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">11</span>
+<span class="tf-question-text">Produce can lose nutrients soon after being picked.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q11" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q11" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q11" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">12</span>
+<span class="tf-question-text">Most produce that is going to be frozen is picked when it's perfectly ripe.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q12" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q12" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q12" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">13</span>
+<span class="tf-question-text">Raspberries are the best sources of vitamin C.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q13" value="TRUE"> TRUE</label>
+<label class="tf-option"><input type="radio" name="q13" value="FALSE"> FALSE</label>
+<label class="tf-option"><input type="radio" name="q13" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ====================== QUESTIONS 14-26 ====================== -->
+<div id="questions-2" class="hidden">
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 14-19</strong></p>
+<p>The reading passage has six paragraphs, <strong>A-F</strong>.</p>
+<p>Which paragraph contains the following information?</p>
+<p>Write the correct letter, <strong>A-F</strong>, in boxes 14-19 on your answer sheet.</p>
+<p><strong>NB</strong> You may use any letter more than once.</p>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">14</span>
+<span class="tf-question-text">an example of a company where all of the employees work remotely</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q14" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q14" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q14" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q14" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q14" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q14" value="F"> F</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">15</span>
+<span class="tf-question-text">an explanation of why some workers chose to stop telecommuting once they had tried it</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q15" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q15" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q15" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q15" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q15" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q15" value="F"> F</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">16</span>
+<span class="tf-question-text">a discussion of the kinds of working arrangements that qualify as telecommuting</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q16" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q16" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q16" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q16" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q16" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q16" value="F"> F</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">17</span>
+<span class="tf-question-text">a comparison between telecommuters and other workers in terms of efficiency</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q17" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q17" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q17" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q17" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q17" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q17" value="F"> F</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">18</span>
+<span class="tf-question-text">an example of a person who is telecommuting for family reasons</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q18" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q18" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q18" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q18" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q18" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q18" value="F"> F</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">19</span>
+<span class="tf-question-text">reasons why teleworkers may have fewer career opportunities than workers in offices</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q19" value="A"> A</label>
+<label class="tf-option"><input type="radio" name="q19" value="B"> B</label>
+<label class="tf-option"><input type="radio" name="q19" value="C"> C</label>
+<label class="tf-option"><input type="radio" name="q19" value="D"> D</label>
+<label class="tf-option"><input type="radio" name="q19" value="E"> E</label>
+<label class="tf-option"><input type="radio" name="q19" value="F"> F</label>
+</div>
+</div>
+</div>
+
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 20-23</strong></p>
+<p>Look at the following statements and the list of people below.</p>
+<p>Match each statement with the correct person, <strong>A, B, C,</strong> or <strong>D</strong>.</p>
+<p>Write the correct letter, <strong>A, B, C,</strong> or <strong>D</strong>, in boxes 20-23 on your answer sheet.</p>
+<p><strong>NB</strong> You may use any letter more than once.</p>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">20</span>
+<span class="tf-question-text">Finding out information from co-workers is a less casual process for a telecommuter.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q20" value="A"> A Jennifer Glass</label>
+<label class="tf-option"><input type="radio" name="q20" value="B"> B Kate Lister</label>
+<label class="tf-option"><input type="radio" name="q20" value="C"> C Kipp Jarecke-Cheng</label>
+<label class="tf-option"><input type="radio" name="q20" value="D"> D Nicholas Bloom</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">21</span>
+<span class="tf-question-text">Telecommuters were less likely than office workers to leave their jobs</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q21" value="A"> A Jennifer Glass</label>
+<label class="tf-option"><input type="radio" name="q21" value="B"> B Kate Lister</label>
+<label class="tf-option"><input type="radio" name="q21" value="C"> C Kipp Jarecke-Cheng</label>
+<label class="tf-option"><input type="radio" name="q21" value="D"> D Nicholas Bloom</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">22</span>
+<span class="tf-question-text">Bad weather proved cost-effective for an employer</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q22" value="A"> A Jennifer Glass</label>
+<label class="tf-option"><input type="radio" name="q22" value="B"> B Kate Lister</label>
+<label class="tf-option"><input type="radio" name="q22" value="C"> C Kipp Jarecke-Cheng</label>
+<label class="tf-option"><input type="radio" name="q22" value="D"> D Nicholas Bloom</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">23</span>
+<span class="tf-question-text">Meeting people initially in person is beneficial for someone who works from home.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q23" value="A"> A Jennifer Glass</label>
+<label class="tf-option"><input type="radio" name="q23" value="B"> B Kate Lister</label>
+<label class="tf-option"><input type="radio" name="q23" value="C"> C Kipp Jarecke-Cheng</label>
+<label class="tf-option"><input type="radio" name="q23" value="D"> D Nicholas Bloom</label>
+</div>
+</div>
+</div>
+
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 24-26</strong></p>
+<p>Complete the summary below.</p>
+<p>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.</p>
+<p>Write your answers in boxes 24-26 on your answer sheet.</p>
+</div>
+<p><strong>DAVID HADDAD, CEO</strong></p>
+<p>David Haddad leads an organisation that does not have a <input type="text" class="answer-input" name="q24" placeholder="Answer 24"> workplace. For Haddad, <input type="text" class="answer-input" name="q25" placeholder="Answer 25"> is an advantage of telecommuting. However, he finds it challenging to keep track of workers' activities and to keep informing people about the <input type="text" class="answer-input" name="q26" placeholder="Answer 26">. Although it is not the same as live personal contact, Haddad finds that technology helps people interact.</p>
+</div>
+</div>
+
+<!-- ====================== QUESTIONS 27-40 ====================== -->
+<div id="questions-3" class="hidden">
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 27-32</strong></p>
+<p>Complete the summary using the list of words, <strong>A-K</strong>, below.</p>
+<p>Write the correct letter, <strong>A-K</strong>, in boxes 27-32 on your answer sheet.</p>
+</div>
+<p><strong>The Teen Entrepreneurs Competition - an outline</strong></p>
+<p>The Teen Entrepreneurs Competition (TEC) is an enterprise education initiative developed by the Hong Kong Institute of Education (HKIEd). The executive committee that organises the event is made up of pre-service teachers who receive <input type="text" class="answer-input" name="q27" placeholder="Answer 27"> from HKIEd staff.</p>
+<p>The <input type="text" class="answer-input" name="q28" placeholder="Answer 28"> of the programme include giving secondary school students the opportunity to get involved in authentic business tasks and developing a <input type="text" class="answer-input" name="q29" placeholder="Answer 29"> consisting of the institute, local business people and schools. The teams that take part receive practical support from a group of instructors. Before meeting the teams, the instructors go to <input type="text" class="answer-input" name="q30" placeholder="Answer 30"> where they develop practical skills and are taught a range of entrepreneurial <input type="text" class="answer-input" name="q31" placeholder="Answer 31">.</p>
+<p>The competition requires teams to come up with a new business <input type="text" class="answer-input" name="q32" placeholder="Answer 32"> for the Chinese New Year. The teams also write business plans and purchase or make their products.</p>
+<p>The judges, who include business people and education professionals, consider their business performance and sales.</p>
+<br>
+<p><strong>A</strong> management</p>
+<p><strong>B</strong> venture</p>
+<p><strong>C</strong> resources</p>
+<p><strong>D</strong> workshops</p>
+<p><strong>E</strong> companies</p>
+<p><strong>F</strong> guidance</p>
+<p><strong>G</strong> finance</p>
+<p><strong>H</strong> theories</p>
+<p><strong>I</strong> outcomes</p>
+<p><strong>J</strong> aim</p>
+<p><strong>K</strong> network</p>
+</div>
+
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 33-36</strong></p>
+<p>Do the following statements agree with the claims of the writer in Reading Passage 3?</p>
+<p>In boxes 33-36 on your answer sheet, write</p>
+<p><strong>YES</strong> if the statement agrees with the claims of the writer</p>
+<p><strong>NO</strong> if the statement contradicts the claims of the writer</p>
+<p><strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this</p>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">33</span>
+<span class="tf-question-text">The questionnaire results indicated that relatively few participants were satisfied with their performance in TEC.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q33" value="YES"> YES</label>
+<label class="tf-option"><input type="radio" name="q33" value="NO"> NO</label>
+<label class="tf-option"><input type="radio" name="q33" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">34</span>
+<span class="tf-question-text">One participant was initially tempted to withdraw from the competition.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q34" value="YES"> YES</label>
+<label class="tf-option"><input type="radio" name="q34" value="NO"> NO</label>
+<label class="tf-option"><input type="radio" name="q34" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">35</span>
+<span class="tf-question-text">School teachers believed that some of their students were better suited to taking part in the competition than others.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q35" value="YES"> YES</label>
+<label class="tf-option"><input type="radio" name="q35" value="NO"> NO</label>
+<label class="tf-option"><input type="radio" name="q35" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+<div class="tf-question">
+<div class="tf-question-line">
+<span class="tf-question-number">36</span>
+<span class="tf-question-text">School teachers thought that participants' sustained interest in the programme confirmed their positive opinion of it.</span>
+</div>
+<div class="tf-options">
+<label class="tf-option"><input type="radio" name="q36" value="YES"> YES</label>
+<label class="tf-option"><input type="radio" name="q36" value="NO"> NO</label>
+<label class="tf-option"><input type="radio" name="q36" value="NOT GIVEN"> NOT GIVEN</label>
+</div>
+</div>
+</div>
+
+<div class="question">
+<div class="question-prompt">
+<p><strong>Questions 37-40</strong></p>
+<p>Choose the correct letter, <strong>A, B, C,</strong> or <strong>D</strong>.</p>
+<p>Write the correct letter in boxes 37-40 on your answer sheet.</p>
+</div>
+<div class="mcq-question">
+<p><strong>37</strong> In the sixth paragraph, what point does the writer make about the TEC programme?</p>
+<label><input type="radio" name="q37" value="A"> A The programme enabled participants to put theory into practice.</label>
+<label><input type="radio" name="q37" value="B"> B There is little agreement on how sustainable the programme is.</label>
+<label><input type="radio" name="q37" value="C"> C The participants' evaluations of the programme were inconsistent.</label>
+<label><input type="radio" name="q37" value="D"> D The programme showed how little participants knew about business.</label>
+</div>
+<div class="mcq-question">
+<p><strong>38</strong> What does the writer say about the objective of promoting a collaborative approach?</p>
+<label><input type="radio" name="q38" value="A"> A Different participants adopted different strategies.</label>
+<label><input type="radio" name="q38" value="B"> B The results of the research studies were inconclusive.</label>
+<label><input type="radio" name="q38" value="C"> C The nature of the situations ensured that participants co-operated.</label>
+<label><input type="radio" name="q38" value="D"> D Some participants were unable to develop the relevant skills.</label>
+</div>
+<div class="mcq-question">
+<p><strong>39</strong> What does the writer say about TEC's connections with the business world?</p>
+<label><input type="radio" name="q39" value="A"> A Entrepreneurs offered valuable professional advice.</label>
+<label><input type="radio" name="q39" value="B"> B There were a few communication problems with the entrepreneurs.</label>
+<label><input type="radio" name="q39" value="C"> C Some entrepreneurs were unwilling to provide a suitable venue.</label>
+<label><input type="radio" name="q39" value="D"> D Entrepreneurs helped to make the programme workable in terms of costs.</label>
+</div>
+<div class="mcq-question">
+<p><strong>40</strong> According to the final paragraph, the Hong Kong Institute of Education</p>
+<label><input type="radio" name="q40" value="A"> A has voted to continue offering the programme.</label>
+<label><input type="radio" name="q40" value="B"> B was central in securing support from community groups.</label>
+<label><input type="radio" name="q40" value="C"> C has improved its reputation as a result of the programme.</label>
+<label><input type="radio" name="q40" value="D"> D was a useful link between the other contributors.</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Navigation Arrows -->
+<div class="nav-arrows">
+<button class="nav-arrow prev" id="prev-btn" aria-label="Previous Question">←</button>
+<button class="nav-arrow next" id="next-btn" aria-label="Next Question">→</button>
+</div>
+
+<!-- Bottom Navigation -->
+<div class="nav-row">
+<div class="footer__questionWrapper___1tZ46" id="section-1-nav">
+<button class="footer__questionNo___3WNct">
+<span class="section-prefix">Section</span>
+<span class="sectionNr">1</span>
+<span class="attemptedCount" id="attempted-count-1">0/13</span>
+</button>
+<div class="footer__subquestionWrapper___9GgoP" id="subquestions-1">
+<!-- Will be populated by JavaScript -->
+</div>
+</div>
+<div class="footer__questionWrapper___1tZ46" id="section-2-nav">
+<button class="footer__questionNo___3WNct">
+<span class="section-prefix">Section</span>
+<span class="sectionNr">2</span>
+<span class="attemptedCount" id="attempted-count-2">0/13</span>
+</button>
+<div class="footer__subquestionWrapper___9GgoP" id="subquestions-2">
+<!-- Will be populated by JavaScript -->
+</div>
+</div>
+<div class="footer__questionWrapper___1tZ46" id="section-3-nav">
+<button class="footer__questionNo___3WNct">
+<span class="section-prefix">Section</span>
+<span class="sectionNr">3</span>
+<span class="attemptedCount" id="attempted-count-3">0/14</span>
+</button>
+<div class="footer__subquestionWrapper___9GgoP" id="subquestions-3">
+<!-- Will be populated by JavaScript -->
+</div>
+</div>
+<button class="footer__deliverButton___3FM07" id="submit-btn">
+Submit Answers
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3.33325 8H12.6666" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="M8 3.33334L12.6667 8.00001L8 12.6667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+
+<!-- Results Modal -->
+<div class="modal-overlay hidden" id="results-modal">
+<div class="modal-content">
+<button class="modal-close-btn" id="modal-close-btn">×</button>
+<h2>Test Results</h2>
+<div class="results-summary">
+<p>Total Score: <span id="total-score">0</span>/40</p>
+<p>Percentage: <span id="percentage">0</span>%</p>
+</div>
+<div class="results-details-container">
+<div class="result-row">
+<span class="q-num">Q</span>
+<span>Your Answer</span>
+<span>Correct Answer</span>
+</div>
+<!-- Will be populated by JavaScript -->
+</div>
+</div>
+</div>
+
+<script>
+// Timer functionality
+let totalSeconds = 60 * 60; // 60 minutes
+let timerInterval = null;
+let isTimerRunning = true;
+
+function startTimer() {
+if (timerInterval) clearInterval(timerInterval);
+
+timerInterval = setInterval(function() {
+if (isTimerRunning) {
+totalSeconds--;
+
+if (totalSeconds <= 0) {
+clearInterval(timerInterval);
+submitTest();
+}
+
+updateTimerDisplay();
+}
+}, 1000);
+}
+
+function updateTimerDisplay() {
+const minutes = Math.floor(totalSeconds / 60);
+const seconds = totalSeconds % 60;
+document.querySelector('.timer-display').textContent = 
+`${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function toggleTimer() {
+isTimerRunning = !isTimerRunning;
+const icon = document.querySelector('#timer-toggle-btn svg');
+if (isTimerRunning) {
+icon.innerHTML = '<path d="M0 0h24v24H0V0z" fill="none"/><path d="M8 5v14l11-7L8 5z"/>';
+} else {
+icon.innerHTML = '<path d="M0 0h24v24H0V0z" fill="none"/><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+}
+}
+
+function resetTimer() {
+totalSeconds = 60 * 60;
+isTimerRunning = true;
+updateTimerDisplay();
+startTimer();
+}
+
+document.getElementById('timer-toggle-btn').addEventListener('click', toggleTimer);
+document.getElementById('timer-reset-btn').addEventListener('click', resetTimer);
+
+// Section navigation
+let currentSection = 1;
+const totalSections = 3;
+
+function showSection(sectionNumber) {
+// Hide all sections
+document.querySelectorAll('.part-header, .reading-passage, #questions-1, #questions-2, #questions-3').forEach(el => {
+el.classList.add('hidden');
+});
+
+// Show current section
+document.getElementById(`part-header-${sectionNumber}`).classList.remove('hidden');
+document.getElementById(`passage-text-${sectionNumber}`).classList.remove('hidden');
+document.getElementById(`questions-${sectionNumber}`).classList.remove('hidden');
+
+// Update navigation buttons
+document.querySelectorAll('.footer__questionWrapper___1tZ46').forEach((el, index) => {
+if (index + 1 === sectionNumber) {
+el.classList.add('selected');
+} else {
+el.classList.remove('selected');
+}
+});
+
+currentSection = sectionNumber;
+}
+
+// Initialize section navigation
+document.querySelectorAll('.footer__questionNo___3WNct').forEach((button, index) => {
+button.addEventListener('click', () => {
+showSection(index + 1);
+});
+});
+
+// Question navigation
+let currentQuestion = 1;
+const questionsPerSection = [13, 13, 14]; // Qs in each section
+
+function scrollToQuestion(section, question) {
+const questionElement = document.querySelector(`#questions-${section} .tf-question:nth-child(${question})`);
+if (questionElement) {
+questionElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+questionElement.classList.add('active-question');
+
+// Remove active class from other questions
+document.querySelectorAll('.tf-question').forEach(el => {
+if (el !== questionElement) {
+el.classList.remove('active-question');
+}
+});
+}
+}
+
+// Initialize question navigation
+document.getElementById('prev-btn').addEventListener('click', () => {
+if (currentQuestion > 1) {
+currentQuestion--;
+} else if (currentSection > 1) {
+currentSection--;
+currentQuestion = questionsPerSection[currentSection - 1];
+showSection(currentSection);
+}
+scrollToQuestion(currentSection, currentQuestion);
+});
+
+document.getElementById('next-btn').addEventListener('click', () => {
+if (currentQuestion < questionsPerSection[currentSection - 1]) {
+currentQuestion++;
+} else if (currentSection < totalSections) {
+currentSection++;
+currentQuestion = 1;
+showSection(currentSection);
+}
+scrollToQuestion(currentSection, currentQuestion);
+});
+
+// Initialize subquestion navigation
+function initializeSubQuestions() {
+for (let section = 1; section <= 3; section++) {
+const subQuestionsContainer = document.getElementById(`subquestions-${section}`);
+subQuestionsContainer.innerHTML = '';
+
+for (let i = 1; i <= questionsPerSection[section - 1]; i++) {
+const subQuestion = document.createElement('button');
+subQuestion.className = 'subQuestion';
+subQuestion.textContent = i;
+subQuestion.addEventListener('click', () => {
+currentSection = section;
+currentQuestion = i;
+showSection(currentSection);
+scrollToQuestion(currentSection, currentQuestion);
+});
+subQuestionsContainer.appendChild(subQuestion);
+}
+}
+}
+
+// Answer tracking
+function updateAttemptedCount() {
+for (let section = 1; section <= 3; section++) {
+let answeredCount = 0;
+
+// Count radio button answers
+document.querySelectorAll(`#questions-${section} input[type="radio"]:checked`).forEach(() => {
+answeredCount++;
+});
+
+// Count text input answers
+document.querySelectorAll(`#questions-${section} input[type="text"]`).forEach(input => {
+if (input.value.trim() !== '') {
+answeredCount++;
+}
+});
+
+document.getElementById(`attempted-count-${section}`).textContent = `${answeredCount}/${questionsPerSection[section - 1]}`;
+
+// Update subquestion indicators
+document.querySelectorAll(`#subquestions-${section} .subQuestion`).forEach((btn, index) => {
+const questionNum = index + 1;
+let isAnswered = false;
+
+// Check if radio button question is answered
+const radioInputs = document.querySelectorAll(`#questions-${section} input[name="q${questionNum}"]`);
+if (radioInputs.length > 0) {
+isAnswered = Array.from(radioInputs).some(input => input.checked);
+}
+
+// Check if text input question is answered
+const textInput = document.querySelector(`#questions-${section} input[name="q${questionNum}"]`);
+if (textInput && textInput.value.trim() !== '') {
+isAnswered = true;
+}
+
+if (isAnswered) {
+btn.classList.add('answered');
+} else {
+btn.classList.remove('answered');
+}
+});
+}
+}
+
+// Add event listeners to all answer inputs
+function initializeAnswerTracking() {
+document.querySelectorAll('input').forEach(input => {
+input.addEventListener('change', updateAttemptedCount);
+input.addEventListener('input', updateAttemptedCount);
+});
+}
+
+// Submit test functionality
+function submitTest() {
+clearInterval(timerInterval);
+
+// Calculate score
+const correctAnswers = {
+q1: "college", q2: "disease", q3: "challenge", q4: "discovery", q5: "prisons", q6: "membranes", q7: "ink",
+q8: "FALSE", q9: "NOT GIVEN", q10: "FALSE", q11: "TRUE", q12: "TRUE", q13: "NOT GIVEN",
+q14: "D", q15: "F", q16: "A", q17: "E", q18: "C", q19: "E",
+q20: "C", q21: "D", q22: "B", q23: "C",
+q24: "centralised", q25: "flexibility", q26: "goals",
+q27: "F", q28: "J", q29: "K", q30: "D", q31: "H", q32: "B",
+q33: "NO", q34: "YES", q35: "NOT GIVEN", q36: "YES",
+q37: "A", q38: "C", q39: "D", q40: "D"
+};
+
+let score = 0;
+const results = [];
+
+// Check answers
+for (let i = 1; i <= 40; i++) {
+const questionName = `q${i}`;
+let userAnswer = '';
+
+// Get user's answer
+if (i <= 7 || (i >= 24 && i <= 26) || (i >= 27 && i <= 32)) {
+// Text input questions
+const input = document.querySelector(`input[name="${questionName}"]`);
+userAnswer = input ? input.value.trim().toLowerCase() : '';
+} else {
+// Radio button questions
+const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+userAnswer = selected ? selected.value : '';
+}
+
+// Check if answer is correct
+const isCorrect = userAnswer === correctAnswers[questionName].toLowerCase();
+if (isCorrect) score++;
+
+// Store result
+results.push({
+question: i,
+userAnswer: userAnswer,
+correctAnswer: correctAnswers[questionName],
+isCorrect: isCorrect
+});
+}
+
+// Display results
+displayResults(score, results);
+}
+
+function displayResults(score, results) {
+const totalScoreEl = document.getElementById('total-score');
+const percentageEl = document.getElementById('percentage');
+const resultsContainer = document.querySelector('.results-details-container');
+
+totalScoreEl.textContent = score;
+percentageEl.textContent = Math.round((score / 40) * 100);
+
+// Clear previous results
+resultsContainer.innerHTML = `
+<div class="result-row">
+<span class="q-num">Q</span>
+<span>Your Answer</span>
+<span>Correct Answer</span>
+</div>
+`;
+
+// Add result rows
+results.forEach(result => {
+const row = document.createElement('div');
+row.className = `result-row ${result.isCorrect ? 'correct' : 'incorrect'}`;
+
+row.innerHTML = `
+<span class="q-num">${result.question}</span>
+<span class="user-ans">${result.userAnswer || 'Not answered'}</span>
+<span class="correct-ans">${result.correctAnswer}</span>
+`;
+
+resultsContainer.appendChild(row);
+});
+
+// Show modal
+document.getElementById('results-modal').classList.remove('hidden');
+}
+
+document.getElementById('submit-btn').addEventListener('click', submitTest);
+document.getElementById('modal-close-btn').addEventListener('click', () => {
+document.getElementById('results-modal').classList.add('hidden');
+});
+
+// Panel resizing
+function initializeResizer() {
+const resizer = document.getElementById('resizer');
+const leftPanel = document.getElementById('passage-panel');
+const rightPanel = document.getElementById('questions-panel');
+
+let isResizing = false;
+
+resizer.addEventListener('mousedown', function(e) {
+isResizing = true;
+document.body.style.cursor = 'col-resize';
+leftPanel.style.userSelect = 'none';
+leftPanel.style.pointerEvents = 'none';
+rightPanel.style.userSelect = 'none';
+rightPanel.style.pointerEvents = 'none';
+
+e.preventDefault();
+});
+
+document.addEventListener('mousemove', function(e) {
+if (!isResizing) return;
+
+const containerRect = document.getElementById('main-container').getBoundingClientRect();
+const percentage = (e.clientX - containerRect.left) / containerRect.width * 100;
+
+leftPanel.style.width = `${Math.max(20, Math.min(80, percentage))}%`;
+rightPanel.style.width = `${100 - Math.max(20, Math.min(80, percentage))}%`;
+});
+
+document.addEventListener('mouseup', function() {
+isResizing = false;
+document.body.style.cursor = '';
+leftPanel.style.userSelect = '';
+leftPanel.style.pointerEvents = '';
+rightPanel.style.userSelect = '';
+rightPanel.style.pointerEvents = '';
+});
+}
+
+// Initialize everything when the page loads
+window.addEventListener('load', function() {
+startTimer();
+showSection(1);
+initializeSubQuestions();
+initializeAnswerTracking();
+initializeResizer();
+updateAttemptedCount();
+});
+</script>
+</body>
+</html>
+
